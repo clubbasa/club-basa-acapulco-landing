@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/inicio", "destination": "/", "permanent": true },
+    { "source": "/panquecitos", "destination": "/#panquecitos", "permanent": true },
+    { "source": "/negocio", "destination": "/#negocio", "permanent": true },
+    { "source": "/ubicaci%C3%B3n", "destination": "/#ubicacion", "permanent": true },
+    { "source": "/ubicacion", "destination": "/#ubicacion", "permanent": true },
+    { "source": "/el-club", "destination": "/#menu", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}
