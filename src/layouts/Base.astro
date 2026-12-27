@@ -1,0 +1,37 @@
+---
+import '../estilos/base.css';
+import { sitio, wa } from '../data/sitio.js';
+const { titulo, descripcion, indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
+const negocio = { '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: 'Club BASA Acapulco', url: 'https://www.club-basa.com/', image: 'https://www.club-basa.com/og-panquecitos.jpg', telephone: '+' + sitio.whatsapp, address: { '@type': 'PostalAddress', streetAddress: 'Av. Cuauhtémoc 322, La Garita', addressLocality: 'Acapulco', addressRegion: 'Guerrero', addressCountry: 'MX' }, sameAs: [sitio.instagram, sitio.menu] };
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion}>
+  {indexar ? <link rel="canonical" href={url}> : <meta name="robots" content="noindex">}
+  <meta name="theme-color" content="#f47b25">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Club BASA">
+  <meta property="og:title" content={titulo}><meta property="og:description" content={descripcion}><meta property="og:url" content={url}>
+  <meta property="og:image" content="https://www.club-basa.com/og-panquecitos.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap">
+  <script type="application/ld+json" set:html={JSON.stringify(negocio)} />
+</head>
+<body>
+  <main><slot /></main>
+  <footer class="band verde"><div class="in">
+    <b>Club BASA</b>
+    <nav aria-label="Pie"><a href={wa('visita')}>WhatsApp {sitio.whatsappTexto}, solo mensajes</a><a href={sitio.instagram}>Instagram @club.basa</a><a href={sitio.mapa}>Cómo llegar</a><a href="/privacidad">Aviso de privacidad</a></nav>
+    <p>Sitio de Luis Angel Bahena Ventura, distribuidor independiente Herbalife. No es un sitio oficial de Herbalife. No vendemos productos que curan ni resultados milagrosos: es nutrición que te acompaña y no sustituye la atención médica. Los precios pueden cambiar.</p>
+  </div></footer>
+</body>
+</html>
+<style>
+footer{font-size:15px}.in{display:grid;gap:16px}b{font:800 27px/1 var(--titulo)}nav{display:flex;flex-wrap:wrap;gap:6px 22px}nav a{padding:8px 0}p{max-width:85ch}
+</style>

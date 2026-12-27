@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import { wa } from '../data/sitio.js';
+import { momentos } from '../data/fotos.js';
+const hay = momentos.some((m) => m.ilustrativa);
+---
+<Base titulo="El equipo | Club BASA Acapulco" descripcion="Fiestas, entrenamientos y reconocimientos del equipo Club BASA en Acapulco.">
+  <Cabecera titulo="Aquí nadie trabaja solo" texto="Club BASA también es el nombre de nuestra organización: gente que aprende, trabaja y celebra junta." />
+  <section class="band"><div class="in">
+    <div class="fotos">{momentos.map((m) => <figure><Image class="red" src={m.foto} alt={m.alt} widths={[400, 800]} sizes="(max-width:760px) 90vw, 570px" /><figcaption><h2>{m.titulo}</h2><p>{m.texto}</p></figcaption></figure>)}</div>
+    {hay && <p class="nota soft">Fotos ilustrativas.</p>}
+  </div></section>
+  <section class="band verde"><div class="in dos"><h2>Ven a la próxima actividad</h2><div><p>Escríbenos y te decimos qué sigue en el calendario.</p><div class="btns"><a class="btn sol" href={wa('equipo')}>Preguntar por WhatsApp</a><a class="btn linea" href="/negocio">Cómo unirse</a></div></div></div></section>
+</Base>
+<style>
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 30px}figure{margin:0}figure img{width:100%;aspect-ratio:4/3;object-fit:cover}figcaption h2{font-size:32px;margin-top:16px}.nota{margin-top:30px;font-size:14px}
+@media(max-width:620px){.fotos{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Sabado from '../components/Sabado.astro';
+---
+<Base titulo="El negocio | Club BASA Acapulco" descripcion="Cómo nace la oportunidad de negocio en Club BASA y cuándo es la presentación en Acapulco.">
+  <Cabecera titulo="Primero lo pruebas, después decides" texto="La mayoría de nuestro equipo empezó como cliente. Otros llegaron directo porque querían emprender y formar su propio equipo. Hay lugar para los dos." />
+  <section class="band"><div class="in"><h2>El camino más común</h2><ol class="pasos">
+    <li><h3>Nos visitas</h3><p>Llegas al club y te preparamos tu desayuno.</p></li><li><h3>Conoces el producto</h3><p>Pruebas, preguntas y encuentras lo que te gusta.</p></li><li><h3>Te haces de casa</h3><p>Vuelves y te sumas a las actividades.</p></li><li><h3>Decides si lo compartes</h3><p>Si te interesa, te mostramos el negocio.</p></li></ol></div></section>
+  <section class="band sig"><div class="in dos"><div><h2>¿Vienes directo por el negocio?</h2><p class="lead">Empieza por la presentación. Ahí conoces el modelo, los costos para iniciar y las herramientas que usamos.</p><p class="nota soft">Los resultados dependen del trabajo de cada persona. No hay ingresos garantizados.</p></div><Sabado /></div></section>
+  <section class="band verde"><div class="in dos"><h2>Soy Luigi</h2><p class="lead">Luis Angel Bahena Ventura, distribuidor independiente Herbalife. Atiendo el club en La Garita y hago las herramientas del equipo. Escríbeme y platicamos qué buscas, sin compromiso.</p></div></section>
+</Base>
+<style>.sig{padding-top:0}.nota{margin-top:16px;font-size:15px}</style>

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Sabado from '../components/Sabado.astro';
+import Herramienta from '../components/Herramienta.astro';
+import { sitio, wa } from '../data/sitio.js';
+import { herramientas } from '../data/herramientas.js';
+import panquecitos from '../fotos/panquecitos.jpg';
+import fachada from '../fotos/fachada.jpg';
+import equipo from '../fotos/equipo.jpg';
+---
+<Base titulo="Club BASA Acapulco" descripcion="Club de nutrición, equipo y herramientas en Acapulco. Visítanos en La Garita o escríbenos por WhatsApp.">
+  <header class="band cab naranja"><div class="in"><Nav />
+    <section class="dos hero">
+      <div><h1>Todo empieza en el club</h1><p class="lead">Un club de nutrición en Acapulco, y el equipo, las herramientas y las fiestas que nacieron alrededor de su mesa.</p>
+        <div class="btns"><a class="btn" href={wa('visita')}>Quiero visitar el club</a><a class="btn linea" href={sitio.menu}>Ver el menú</a></div></div>
+      <div class="centro"><Image src={panquecitos} alt="Panquecitos de Club BASA con arándanos, semillas de girasol y naturales" widths={[400, 650]} sizes="390px" loading="eager" fetchpriority="high" />
+        <a href="/club">El club<small>Ven a desayunar</small></a><a href="/herramientas">Herramientas<small>Hechas por nosotros</small></a><a href="/equipo">El equipo<small>Fiestas y aprendizaje</small></a><a href="/negocio">El negocio<small>Para quien lo busca</small></a></div>
+    </section></div></header>
+  <div class="mantel" aria-hidden="true"></div>
+
+  <section class="band"><div class="in dos">
+    <Image class="red" src={fachada} alt="Entrada de Club BASA: reja verde con lona del menú" widths={[400, 502]} sizes="(max-width:760px) 90vw, 502px" />
+    <div><h2>Nos encuentras en La Garita</h2><p class="lead">{sitio.referencia}.</p><dl class="datos">{sitio.horario.map(([d, h]) => <><dt>{d}</dt><dd>{h}</dd></>)}</dl>
+      <div class="btns"><a class="btn" href="/club">Conocer el club</a><a class="btn linea" href={sitio.mapa}>Cómo llegar</a></div></div>
+  </div></section>
+
+  <section class="band caja"><div class="in"><h2>Nuestra caja de herramientas</h2><p class="lead soft">Las hicimos para el trabajo de todos los días.</p>
+    <div class="tres">{herramientas.filter((h) => h.portada).slice(0, 3).map((h) => <Herramienta h={h} />)}</div>
+    {herramientas.length > 3 && <div class="btns"><a class="btn linea" href="/herramientas">Ver todas</a></div>}</div></section>
+
+  <section class="equipo"><Image src={equipo} alt="Grupo de amigos abrazados frente al mar" widths={[600, 1000, 1464]} sizes="100vw" />
+    <div class="band verde"><div class="in dos"><h2>Llegas por el desayuno, te quedas por la gente</h2><div><p>Aprendemos, trabajamos y celebramos juntos.</p><p class="nota">Foto ilustrativa</p><div class="btns"><a class="btn sol" href="/equipo">Conocer al equipo</a></div></div></div></div></section>
+
+  <section class="band"><div class="in dos"><div><h2>¿Te gustó y quieres compartirlo?</h2><p class="lead">La mayoría de nuestro equipo empezó como cliente. Primero probó el producto y después preguntó por el negocio.</p><div class="btns"><a class="btn linea" href="/negocio">Cómo funciona</a></div></div><Sabado /></div></section>
+</Base>
+<style>
+.hero{padding-top:26px}
+.centro{position:relative;aspect-ratio:1;max-width:540px;width:100%;margin:auto}
+.centro::before{content:"";position:absolute;inset:5%;border-radius:50%;border:3px dashed var(--oscuro)}
+.centro img{position:absolute;inset:14%;width:72%;height:72%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 10px #fff}
+.centro a{position:absolute;background:#fff;color:var(--oscuro);border-radius:18px;padding:9px 16px;text-decoration:none;font:800 20px/1.1 var(--titulo);box-shadow:0 5px 0 #b9500b;transition:transform .15s}
+.centro a:hover{transform:translateY(-3px)}.centro small{display:block;font:600 14px/1.3 Figtree,sans-serif}
+.centro a:nth-of-type(1){left:0;top:9%;background:var(--verde);color:#fff}.centro a:nth-of-type(2){right:0;top:15%}.centro a:nth-of-type(3){left:0;bottom:13%}.centro a:nth-of-type(4){right:0;bottom:7%;background:var(--sol)}
+.caja{padding-top:0}.nota{font-size:14px;margin-top:8px}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:34px}
+.equipo>img{width:100%;height:clamp(240px,40vw,520px);object-fit:cover;object-position:50% 80%}
+@media(max-width:760px){.centro a{font-size:17px;padding:8px 12px}.tres{grid-template-columns:minmax(0,1fr);gap:44px}}
+</style>

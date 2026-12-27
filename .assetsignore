@@ -1,6 +1,0 @@
-# Archivos que no se publican en Cloudflare
-.*
-README.md
-vercel.json
-wrangler.jsonc
-node_modules
