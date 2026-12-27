@@ -12,7 +12,7 @@ export const sitio = {
     ['Lunes a sábado', '7:00 a 13:00 y 19:00 a 21:00'],
     ['Domingo', '8:00 a 13:00'],
   ],
-  primeraVisita: { precio: '$95', incluye: 'Desayuno Básico: malteada Formula 1, aloe, té N-R-G y proteína personalizada.' },
+  primeraVisita: { precio: '$100', incluye: 'Desayuno Básico: malteada Formula 1, aloe, té N-R-G y proteína personalizada.' },
   // Cuando quieras mostrarlos, llena hora y lugar. Vacíos: se piden por WhatsApp.
   presentacion: { dia: 'sábado', hora: '', lugar: '' },
 };
