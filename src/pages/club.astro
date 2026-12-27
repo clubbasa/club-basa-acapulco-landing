@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Cabecera from '../components/Cabecera.astro';
 import { sitio, wa } from '../data/sitio.js';
 import desayuno from '../fotos/desayuno.jpg';
-import fachada from '../fotos/fachada.jpg';
+import Croquis from '../components/Croquis.astro';
 ---
 <Base titulo="El club | Club BASA Acapulco" descripcion="Tu primera visita a Club BASA en La Garita, Acapulco: qué incluye, horario y cómo llegar.">
   <Cabecera titulo="Ven a desayunar con nosotros" texto="Te recibimos en persona, preparamos tu desayuno al momento y resolvemos tus dudas." />
@@ -14,7 +14,7 @@ import fachada from '../fotos/fachada.jpg';
   </div></section>
   <section class="band" id="llegar"><div class="in dos">
     <div><h2>Cómo llegar</h2><p class="lead">{sitio.direccion}</p><p>{sitio.referencia}.</p><dl class="datos">{sitio.horario.map(([d, h]) => <><dt>{d}</dt><dd>{h}</dd></>)}</dl><div class="btns"><a class="btn" href={sitio.mapa}>Abrir en Google Maps</a></div></div>
-    <Image class="red" src={fachada} alt="Entrada de Club BASA: reja verde con lona del menú" widths={[400, 502]} sizes="(max-width:760px) 90vw, 502px" />
+    <Croquis />
   </div></section>
   <section class="band faq"><div class="in"><h2>Antes de venir</h2>
     <details open><summary>¿Necesito reservar?</summary><p>No es obligatorio. Si nos escribes antes, confirmamos tu horario y te atendemos más rápido.</p></details>

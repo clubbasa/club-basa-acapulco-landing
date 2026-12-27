@@ -7,7 +7,7 @@ import Herramienta from '../components/Herramienta.astro';
 import { sitio, wa } from '../data/sitio.js';
 import { herramientas } from '../data/herramientas.js';
 import panquecitos from '../fotos/panquecitos.jpg';
-import fachada from '../fotos/fachada.jpg';
+import Croquis from '../components/Croquis.astro';
 import equipo from '../fotos/equipo.jpg';
 ---
 <Base titulo="Club BASA Acapulco" descripcion="Club de nutrición, equipo y herramientas en Acapulco. Visítanos en La Garita o escríbenos por WhatsApp.">
@@ -21,7 +21,7 @@ import equipo from '../fotos/equipo.jpg';
   <div class="mantel" aria-hidden="true"></div>
 
   <section class="band"><div class="in dos">
-    <Image class="red" src={fachada} alt="Entrada de Club BASA: reja verde con lona del menú" widths={[400, 502]} sizes="(max-width:760px) 90vw, 502px" />
+    <Croquis />
     <div><h2>Nos encuentras en La Garita</h2><p class="lead">{sitio.referencia}.</p><dl class="datos">{sitio.horario.map(([d, h]) => <><dt>{d}</dt><dd>{h}</dd></>)}</dl>
       <div class="btns"><a class="btn" href="/club">Conocer el club</a><a class="btn linea" href={sitio.mapa}>Cómo llegar</a></div></div>
   </div></section>

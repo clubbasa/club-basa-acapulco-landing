@@ -23,4 +23,4 @@ Para no saturar: la portada solo resume y enlaza. Lo nuevo va en su página; si 
 
 ## Fotos
 
-Las del equipo son ilustrativas, de [Unsplash](https://unsplash.com/license), hasta poner las reales. La fachada y los panquecitos son del club. No publicar fotos de personas sin su permiso.
+Las del equipo son ilustrativas, de [Unsplash](https://unsplash.com/license), hasta poner las reales. Los panquecitos son del club. No publicar fotos de personas sin su permiso.
