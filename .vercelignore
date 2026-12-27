@@ -1,0 +1,5 @@
+# Archivos que solo usa Cloudflare
+wrangler.jsonc
+.assetsignore
+_headers
+_redirects

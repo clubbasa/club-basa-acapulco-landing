@@ -1,0 +1,11 @@
+// Landing de www.club-basa.com en Cloudflare Workers (solo archivos, sin servidor)
+{
+  "name": "club-basa-landing",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./",
+    // /privacidad sin diagonal final, igual que en Vercel
+    "html_handling": "drop-trailing-slash"
+  }
+}
