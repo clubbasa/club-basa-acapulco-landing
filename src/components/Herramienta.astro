@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+const { h } = Astro.props;
+---
+<a href={h.url}><div class="tel"><Image src={h.foto} alt={`Pantalla de ${h.nombre}`} widths={[320, 480]} sizes="280px" /></div><small>{h.para}</small><h3>{h.nombre}</h3><p>{h.texto}</p><span>{h.boton}</span></a>
+<style>
+a{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none}
+.tel{width:100%;background:var(--naranja);border-radius:26px;padding:28px 28px 0;overflow:hidden;height:300px;margin-bottom:18px}.tel img{width:100%;max-width:250px;margin:auto;border:7px solid var(--oscuro);border-bottom:0;border-radius:26px 26px 0 0;transition:transform .2s}
+a:hover img{transform:translateY(-8px)}small{font-size:14px;font-weight:700;color:var(--soft)}h3{font-size:30px}p{margin:4px 0 14px}span{margin-top:auto;font-weight:700;border-radius:99px;background:var(--verde);color:#fff;padding:10px 20px}
+</style>

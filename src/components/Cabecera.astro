@@ -1,0 +1,5 @@
+---
+import Nav from './Nav.astro';
+const { titulo, texto, color = 'naranja' } = Astro.props;
+---
+<header class={`band cab ${color}`}><div class="in"><Nav /><div class="texto"><h1>{titulo}</h1><p class="lead">{texto}</p><slot /></div></div></header>

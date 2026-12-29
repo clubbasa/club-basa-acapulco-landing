@@ -1,0 +1,26 @@
+---
+import { sitio } from '../data/sitio.js';
+---
+<a href={sitio.mapa} aria-label="Abrir la ubicación de Club BASA en Google Maps">
+<svg viewBox="0 -16 520 506" role="img" aria-label="Croquis: Club BASA sobre Avenida Cuauhtémoc, a un lado del Oxxo y frente a la iglesia de La Garita">
+  <rect y="-20" width="520" height="520" fill="#ffe6ae" />
+  <g fill="#f8cf83"><rect x="-20" y="-20" width="118" height="116" rx="14" /><rect x="-20" y="116" width="118" height="138" rx="14" /><rect x="430" y="-20" width="120" height="96" rx="14" /><rect x="-20" y="370" width="150" height="140" rx="14" /><rect x="390" y="370" width="150" height="140" rx="14" /></g>
+  <g fill="#7fb069"><circle cx="40" cy="190" r="26" /><circle cx="72" cy="212" r="20" /><circle cx="60" cy="420" r="28" /><circle cx="96" cy="440" r="20" /><circle cx="452" cy="426" r="26" /><circle cx="482" cy="36" r="24" /></g>
+  <!-- Avenida -->
+  <rect y="272" width="520" height="78" fill="#2a1206" /><path d="M0 311H520" stroke="#ffd23f" stroke-width="5" stroke-dasharray="26 20" />
+  <text x="22" y="298" fill="#fff" font-size="19" font-weight="700">Av. Cuauhtémoc</text>
+  <!-- Reja del club -->
+  <g><rect x="130" y="182" width="150" height="90" fill="#12512c" /><rect x="142" y="194" width="126" height="78" fill="#ffe6ae" /><path d="M156 194v78M174 194v78M192 194v78M218 194v78M236 194v78M254 194v78M142 222h126M142 248h126" stroke="#1f7a45" stroke-width="6" /><path d="M205 194v78" stroke="#12512c" stroke-width="8" /></g>
+  <!-- Oxxo -->
+  <g><rect x="306" y="196" width="118" height="76" fill="#fff" /><rect x="306" y="176" width="118" height="34" rx="5" fill="#d8483b" /><text x="365" y="200" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Oxxo</text><rect x="320" y="222" width="40" height="34" fill="#a9d6e5" /><rect x="374" y="222" width="34" height="50" fill="#a9d6e5" /></g>
+  <!-- Iglesia -->
+  <g transform="translate(0 14)"><path d="M205 402l55-36 55 36z" fill="#d8483b" /><rect x="214" y="400" width="92" height="62" fill="#fff" /><path d="M246 462v-26a14 14 0 0 1 28 0v26z" fill="#8a5a41" /><path d="M260 340v28M250 350h20" stroke="#2a1206" stroke-width="5" /></g>
+  <text x="318" y="458" fill="#2a1206" font-size="18" font-weight="700">Iglesia</text>
+  <!-- Pin -->
+  <ellipse cx="205" cy="182" rx="34" ry="8" fill="#12512c" opacity=".35" />
+  <g class="pin"><path d="M205 178C192 142 137 122 137 72a68 68 0 0 1 136 0c0 50-55 70-68 106z" fill="#f47b25" stroke="#fff" stroke-width="6" /><circle cx="205" cy="72" r="49" fill="#fff" /><text x="205" y="69" text-anchor="middle" fill="#2a1206" font-size="23" class="m">Club</text><text x="205" y="95" text-anchor="middle" fill="#12512c" font-size="30" class="m">BASA</text></g>
+</svg></a>
+<style>
+a{display:block;border-radius:26px;overflow:hidden}svg{display:block;width:100%;height:auto;font-family:Figtree,sans-serif}.m{font-family:var(--titulo);font-weight:800}
+a:hover .pin{transform:translateY(-8px)}.pin{transition:transform .2s}
+</style>

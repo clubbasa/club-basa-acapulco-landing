@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Herramienta from '../components/Herramienta.astro';
+import { herramientas } from '../data/herramientas.js';
+const grupos = [...new Set(herramientas.map((h) => h.para))];
+---
+<Base titulo="Herramientas | Club BASA Acapulco" descripcion="Menú digital, BioCheck y Cotiza: las herramientas que hicimos para clientes y equipo de Club BASA.">
+  <Cabecera color="verde" titulo="Nuestra caja de herramientas" texto="Nacieron de necesidades reales del club. Unas son para clientes y otras para el equipo." />
+  {grupos.map((g) => <section class="band"><div class="in"><h2>{g}</h2><div class="lista">{herramientas.filter((h) => h.para === g).map((h) => <Herramienta h={h} />)}</div></div></section>)}
+</Base>
+<style>.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 30px;margin-top:30px}section+section{padding-top:0}</style>

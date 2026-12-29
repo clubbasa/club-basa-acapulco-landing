@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import { sitio, wa } from '../data/sitio.js';
+import desayuno from '../fotos/desayuno.jpg';
+import Croquis from '../components/Croquis.astro';
+---
+<Base titulo="El club | Club BASA Acapulco" descripcion="Tu primera visita a Club BASA en La Garita, Acapulco: qué incluye, horario y cómo llegar.">
+  <Cabecera titulo="Ven a desayunar con nosotros" texto="Te recibimos en persona, preparamos tu desayuno al momento y resolvemos tus dudas." />
+  <section class="band verde"><div class="in dos">
+    <figure><Image class="red" src={desayuno} alt="Malteada, té helado y panquecitos sobre una mesa de madera" widths={[500, 900, 1200]} sizes="(max-width:760px) 90vw, 560px" /><figcaption>Foto ilustrativa</figcaption></figure>
+    <div><h2>Tu primera visita</h2><p class="precio">{sitio.primeraVisita.precio}</p><p>{sitio.primeraVisita.incluye}</p><div class="btns"><a class="btn sol" href={wa('visita')}>Reservar por WhatsApp</a><a class="btn linea" href={sitio.menu}>Ver el menú</a></div></div>
+  </div></section>
+  <section class="band" id="llegar"><div class="in dos">
+    <div><h2>Cómo llegar</h2><p class="lead">{sitio.direccion}</p><p>{sitio.referencia}.</p><dl class="datos">{sitio.horario.map(([d, h]) => <><dt>{d}</dt><dd>{h}</dd></>)}</dl><div class="btns"><a class="btn" href={sitio.mapa}>Abrir en Google Maps</a></div></div>
+    <Croquis />
+  </div></section>
+  <section class="band faq"><div class="in"><h2>Antes de venir</h2>
+    <details open><summary>¿Necesito reservar?</summary><p>No es obligatorio. Si nos escribes antes, confirmamos tu horario y te atendemos más rápido.</p></details>
+    <details><summary>¿Puedo pedir para llevar o a domicilio?</summary><p>Sí. En el menú digital eliges si recoges, si te lo llevamos a un punto de entrega o a tu domicilio.</p></details>
+    <details><summary>¿Atienden llamadas?</summary><p>Solo mensajes de WhatsApp, al {sitio.whatsappTexto}.</p></details>
+    <details><summary>¿Me van a hablar del negocio?</summary><p>Solo si te interesa. Puedes venir a desayunar siempre que quieras.</p></details>
+  </div></section>
+</Base>
+<style>
+figure{margin:0}figcaption{font-size:14px;margin-top:8px}.precio{font:800 72px/1 var(--titulo);color:var(--sol);margin:20px 0 10px}
+.faq{padding-top:0}details{border-top:2px solid var(--line);padding:6px 0}h2+details{margin-top:28px}summary{font:800 23px/1.2 var(--titulo);padding:12px 0;cursor:pointer}details p{padding-bottom:14px}
+</style>

@@ -1,0 +1,6 @@
+---
+import { sitio, wa } from '../data/sitio.js';
+const { hora, lugar } = sitio.presentacion;
+---
+<div class="sab"><h2>Los sábados hay presentación</h2><p>{hora && lugar ? `${hora}, ${lugar}. ` : ''}Te explicamos en persona cómo funciona el negocio y respondemos tus dudas.</p><div class="btns"><a class="btn" href={wa('negocio')}>{hora && lugar ? 'Apartar mi lugar' : 'Pedir hora y lugar'}</a></div></div>
+<style>.sab{background:var(--sol);color:var(--oscuro);border-radius:26px;padding:clamp(24px,4vw,44px)}p{margin-top:14px}</style>

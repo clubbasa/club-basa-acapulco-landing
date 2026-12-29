@@ -1,14 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     { "source": "/inicio", "destination": "/", "permanent": true },
-    { "source": "/panquecitos", "destination": "/#panquecitos", "permanent": true },
-    { "source": "/negocio", "destination": "/#negocio", "permanent": true },
-    { "source": "/ubicaci%C3%B3n", "destination": "/#ubicacion", "permanent": true },
-    { "source": "/ubicacion", "destination": "/#ubicacion", "permanent": true },
-    { "source": "/el-club", "destination": "/#menu", "permanent": true }
+    { "source": "/menu", "destination": "https://menu.club-basa.com", "permanent": false },
+    { "source": "/panquecitos", "destination": "https://menu.club-basa.com", "permanent": false },
+    { "source": "/ubicaci%C3%B3n", "destination": "/club#llegar", "permanent": true },
+    { "source": "/ubicacion", "destination": "/club#llegar", "permanent": true },
+    { "source": "/el-club", "destination": "/club", "permanent": true }
   ],
   "headers": [
     {

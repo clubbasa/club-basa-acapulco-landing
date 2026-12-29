@@ -1,0 +1,11 @@
+{
+  "name": "club-basa-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev"
+  },
+  "dependencies": { "astro": "^7.5.3" }
+}
